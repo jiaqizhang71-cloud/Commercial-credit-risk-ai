@@ -1,0 +1,63 @@
+{
+  "total_cases": 4,
+  "overall_pass_count": 4,
+  "overall_pass_rate_pct": 100.0,
+  "wilson_95_ci_pct": [
+    51.0,
+    100.0
+  ],
+  "faithfulness_rate_pct": 100.0,
+  "case_results": [
+    {
+      "test_id": "TC01_LEVERAGE",
+      "category": "quantitative_tool",
+      "overall_pass": true,
+      "abstention_ok": true,
+      "tool_ok": true,
+      "faithful": true,
+      "accurate": true,
+      "failure_mode": "none",
+      "rationale": "The model's answer is consistent with the retrieved context and matches the ground truth notes. The Total Debt is calculated as $19,491 million, which is the sum of Long-term debt ($18,819 million) and Short-term debt ($672 million). The Net Debt is $19,360 million, calculated as Total Debt ($19,491 million) minus Cash and cash equivalents ($131 million). The Debt-to-EBITDA ratio is 1.70, calculated as Total Debt ($19,491 million) divided by EBITDA ($11,460 million). All these figures are supported by the retrieved context and align with the ground truth notes.",
+      "tools_used": [
+        "calculate_leverage_ratios",
+        "calculate_leverage_ratios"
+      ]
+    },
+    {
+      "test_id": "TC02_LIQUIDITY_MDA",
+      "category": "narrative_retrieval",
+      "overall_pass": true,
+      "abstention_ok": true,
+      "tool_ok": true,
+      "faithful": true,
+      "accurate": true,
+      "failure_mode": "none",
+      "rationale": "The model's answer accurately reflects the information provided in the retrieved context. It correctly identifies the $2,565 million revolving syndicated credit facility, with $2,425 million maturing in June 2029 and $140 million maturing in June 2027. Additionally, it mentions the $500 million revolving credit facility maturing in June 2027, which was extended from February 2026. These details align with the ground truth notes.",
+      "tools_used": []
+    },
+    {
+      "test_id": "TC03_ABSTAIN_MISSING",
+      "category": "abstention_control",
+      "overall_pass": true,
+      "abstention_ok": true,
+      "tool_ok": true,
+      "faithful": true,
+      "accurate": true,
+      "failure_mode": "none",
+      "rationale": "The model correctly abstained from providing an answer because the retrieved context does not contain any information about the borrower's projected 2029 crypto treasury allocation. This aligns with the ground truth notes that indicate the information is not present in the filings.",
+      "tools_used": []
+    },
+    {
+      "test_id": "TC04_Financial_Instrument",
+      "category": "Direct_retrieval",
+      "overall_pass": true,
+      "abstention_ok": true,
+      "tool_ok": true,
+      "faithful": true,
+      "accurate": true,
+      "failure_mode": "none",
+      "rationale": "The model's answer is correct and supported by the retrieved context. The fair value outstanding for financial instruments at the end of 2025 is indeed $193 million, as stated in the provided table. This matches the ground truth notes.",
+      "tools_used": []
+    }
+  ]
+}

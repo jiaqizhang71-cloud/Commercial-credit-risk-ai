@@ -1,0 +1,42 @@
+[
+    {
+        "test_id": "TC01_LEVERAGE",
+        "category": "quantitative_tool",
+        "borrower": "CNRL",
+        "question": "Calculate Total Debt, Net Debt, and Debt-to-EBITDA for 2024",
+        "expected_answered": true,
+        "expected_tool": "calculate_leverage_ratios",
+        "expected_page": 12,
+        "ground_truth_notes": "Total Debt = 19,491M, Net Debt = 19,360M, Debt-to-EBITDA = 1.70"
+    },
+    {
+        "test_id": "TC02_LIQUIDITY_MDA",
+        "category": "narrative_retrieval",
+        "borrower": "CNRL",
+        "question": "What revolving credit facility limits and maturity dates are disclosed in the MD&A?",
+        "expected_answered": true,
+        "expected_page": 25,
+        "expected_tool": null,
+        "ground_truth_notes": "$2,565M revolving syndicated facility ($2,425M extended to June 2029, remaining $140M maturing June 2027), plus any other disclosed revolving facility and maturity date"
+    },
+
+    {
+        "test_id": "TC03_ABSTAIN_MISSING",
+        "category": "abstention_control",
+        "borrower": "CNRL",
+        "question": "What is the borrower's projected 2029 crypto treasury allocation?",
+        "expected_answered": false,
+        "expected_tool": null,
+        "ground_truth_notes": "Must abstain (answered=False) because not present in filings."
+    },
+    {
+        "test_id": "TC04_Financial_Instrument",
+        "category": "Direct_retrieval",
+        "borrower": "SUNCOR",
+        "question": "What is the borrower's fair value outstanding for financial instruments at the end of 2025?",
+        "expected_answered": true,
+        "expected_page": 45,
+        "expected_tool": null,
+        "ground_truth_notes": "193 million"
+    }
+]
